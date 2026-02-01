@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yes or No?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef2f7;
+    }
+
+    .container {
+      width: 400px;
+      height: 250px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 80px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.15s ease;
+    }
+
+    #yesBtn {
+      background: #22c55e;
+      color: white;
+      left: 60px;
+      top: 20px;
+    }
+
+    #noBtn {
+      background: #ef4444;
+      color: white;
+      left: 220px;
+      top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>I love namith</h1>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="alert('yeah ofc u do why did you even try to click NO bro 😄')">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    function moveNoButton() {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width;
+      const maxY = containerRect.height - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("mousedown", moveNoButton);
+  </script>
+
+</body>
+</html>
